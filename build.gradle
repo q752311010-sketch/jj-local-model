@@ -1,0 +1,16 @@
+buildscript {
+    configurations.configureEach {
+        resolutionStrategy {
+            force "org.jetbrains.kotlin:kotlin-stdlib:2.4.20"
+            force "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+            force "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+            force "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20"
+            force "org.jetbrains.kotlin:kotlin-reflect:2.4.21"
+            dependencySubstitution {
+                substitute module("org.jetbrains.kotlin:kotlin-stdlib-jdk7") using module("org.jetbrains.kotlin:kotlin-stdlib:2.4.20")
+                substitute module("org.jetbrains.kotlin:kotlin-stdlib-jdk8") using module("org.jetbrains.kotlin:kotlin-stdlib:2.4.20")
+            }
+        }
+    }
+}
+plugins { id("com.android.application") version "9.5.1" apply false }
